@@ -1,0 +1,38 @@
+{
+  "name": "crimsonfinance",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "build:single": "tsc -b && vite build --config vite.single.config.ts",
+    "desktop": "npm run build:single && electron .",
+    "dist:win": "npm run build:single && electron-packager . CrimsonFinance --platform=win32 --arch=x64 --out=release --overwrite --icon=electron/icon.ico --app-copyright=\"Wagner Marques - Crimson Genesis Studio\" --ignore=\"^/(src|public|release|dist|scripts|server|node_modules|\\.github)(/|$)\" --ignore=\"^/(vite|vitest|tsconfig|render).*\" --ignore=\"^/(index\\.html|\\.gitignore)$\" --ignore=\"\\.(md|zip)$\" && node scripts/prune-locales.cjs",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "dexie": "^4.4.7",
+    "dexie-react-hooks": "^4.4.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "recharts": "^3.11.3"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "electron": "^45.8.2",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.4",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^5.1.2"
+  },
+  "main": "electron/main.cjs",
+  "description": "Gerenciador de gastos pessoal offline-first",
+  "author": "Wagner Marques"
+}

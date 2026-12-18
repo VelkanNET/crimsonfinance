@@ -1,0 +1,22 @@
+# Blueprint do Render: cria a API automaticamente a partir deste repositório.
+# Render > New > Blueprint > selecione o repositório. O banco fica no Neon (o Postgres grátis do Render expira em 30 dias).
+services:
+  - type: web
+    name: crimsonfinance-api
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: CORS_ORIGINS
+        value: "*"
