@@ -11,9 +11,9 @@ O app é **offline-first**: os dados ficam no próprio navegador via **IndexedDB
 
 > Desenvolvido por **Wagner Marques** · Crimson Genesis Studio
 >
-> 🔗 **Demo:** https://SEU-USUARIO.github.io/crimsonfinance/
+> 🔗 **Demo:** https://velkanNET.github.io/crimsonfinance/
 >
-> ![CI](https://github.com/SEU-USUARIO/crimsonfinance/actions/workflows/ci.yml/badge.svg)
+> ![CI](https://github.com/velkanNET/crimsonfinance/actions/workflows/ci.yml/badge.svg)
 
 ## 🏗️ Arquitetura
 
