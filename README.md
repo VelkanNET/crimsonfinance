@@ -1,6 +1,6 @@
 # CrimsonFinance
 
-**CrimsonFinance** é um gerenciador de gastos pessoal **offline-first**. Com ele você:
+**CrimsonFinance** é um gerenciador de gastos pessoal. Com ele você:
 
 - registra rendas e despesas por método de pagamento (débito, crédito, dinheiro ou Pix);
 - parcela compras no cartão;
@@ -10,10 +10,6 @@
 O app é **offline-first**: os dados ficam no próprio navegador via **IndexedDB** (com **Dexie**), e ele funciona sem internet e sem cadastro. Quem quiser pode criar uma conta e sincronizar os dados com a **API própria** (Node + PostgreSQL), para usar em outro dispositivo.
 
 > Desenvolvido por **Wagner Marques** · Crimson Genesis Studio
->
-> 🔗 **Demo:** https://velkanNET.github.io/crimsonfinance/
->
-> ![CI](https://github.com/velkanNET/crimsonfinance/actions/workflows/ci.yml/badge.svg)
 
 ## 🏗️ Arquitetura
 
@@ -23,7 +19,7 @@ O app é **offline-first**: os dados ficam no próprio navegador via **IndexedDB
 │  Web · Desktop (Electron)│   /auth  /sync  /summary  │  Zod · Drizzle · scrypt │      │  (Neon)       │
 │  IndexedDB (offline)     │ ◀─────────────────────── │  Render                 │      └──────────────┘
 └──────────────────────────┘                           └─────────────────────────┘
-       GitHub Pages                                           server/
+         src/  ·  electron/                                    server/
 ```
 
 ---
@@ -66,7 +62,7 @@ O app é **offline-first**: os dados ficam no próprio navegador via **IndexedDB
 - [Electron](https://www.electronjs.org/) (app desktop para Windows)
 - **Back-end:** Node.js, [Fastify](https://fastify.dev/), PostgreSQL, [Drizzle ORM](https://orm.drizzle.team/), [Zod](https://zod.dev/), JWT. Veja o [README da API](server/README.md).
 - **Testes:** [Vitest](https://vitest.dev/), com 20 testes de lógica no app e 13 testes de integração na API.
-- GitHub Actions + GitHub Pages (deploy automático)
+- GitHub Actions (testes automáticos a cada push)
 
 ## 🧠 Decisões técnicas
 
@@ -101,25 +97,22 @@ src/
 └── components/            # Painel, formulários, gráficos, lançamentos, crédito, configurações, diálogos
 server/                    # API REST (ver server/README.md)
 electron/                  # App desktop
-.github/workflows/         # CI (testes) e deploy no GitHub Pages
-render.yaml                # Deploy da API no Render
+.github/workflows/         # CI: roda os testes do app e da API a cada push
+render.yaml                # Configuração pronta para deploy da API no Render
 ```
 
 ## 🚀 Como rodar o projeto
 
 Requisito: **Node.js 20.19 ou mais novo** ([baixe a versão LTS](https://nodejs.org/)). O `npm` já vem junto.
 
-```bash
-# Clonar o repositório
-git clone https://github.com/SEU-USUARIO/crimsonfinance.git
+Clone este repositório (botão **Code** do GitHub) e, dentro da pasta:
 
-# Acessar a pasta
-cd crimsonfinance
+```bash
 
 # Instalar as dependências
 npm install
 
-# Rodar em modo de desenvolvimento (abre em http://localhost:1234)
+# Rodar em modo de desenvolvimento (abre em http://localhost:5173)
 npm run dev
 ```
 
@@ -147,12 +140,23 @@ O CrimsonFinance também roda como programa de computador, com [Electron](https:
 
 | Comando | O que faz |
 | --- | --- |
-| `npm run desktop` | Abre o app numa janela própria (para testar). |
-| `npm run dist:win` | Gera a pasta `release/CrimsonFinance-win32-x64/` com o `CrimsonFinance.exe`. |
+| `npm run desktop` | Abre o app numa janela própria (para testar).
 
 No app desktop, os dados ficam em `%APPDATA%\CrimsonFinance`, separados dos dados da versão web. Use Exportar/Importar backup para levar seus lançamentos de uma versão para a outra.
 
+## 🌐 Deploy
+
+O projeto está pronto para publicação gratuita:
+- **API:** Render + PostgreSQL no Neon. O passo a passo está no [README da API](server/README.md#deploy-grátis-render--neon).
+- **App:** qualquer hospedagem estática (`npm run build` gera a pasta `dist/`), passando o endereço da API em `VITE_API_URL`.
+
+## ⚠️ Limitações conhecidas
+
+- **Sem conta**, os dados ficam só no navegador onde foram criados. Limpar os dados do site ou trocar de navegador/computador apaga tudo: exporte backups ou use a conta na nuvem.
+- Numa compra parcelada só dá para editar a descrição e a categoria. Para mudar valor, data ou número de parcelas, exclua e lance de novo.
+- A sincronização é manual e por "foto completa" (enviar/baixar), não em tempo real. Em caso de conflito, o usuário escolhe qual versão fica; não há mescla automática de alterações.
+- No plano gratuito, a API leva cerca de 1 minuto para responder depois de 15 minutos sem uso.
 
 ## 📄 Licença
 
-MIT © Wagner Marques
+MIT © Wagner Marques • Crimson Genesis Studio
