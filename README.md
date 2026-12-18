@@ -119,7 +119,7 @@ cd crimsonfinance
 # Instalar as dependências
 npm install
 
-# Rodar em modo de desenvolvimento (abre em http://localhost:5173)
+# Rodar em modo de desenvolvimento (abre em http://localhost:1234)
 npm run dev
 ```
 
@@ -152,24 +152,6 @@ O CrimsonFinance também roda como programa de computador, com [Electron](https:
 
 No app desktop, os dados ficam em `%APPDATA%\CrimsonFinance`, separados dos dados da versão web. Use Exportar/Importar backup para levar seus lançamentos de uma versão para a outra.
 
-## 🌐 Publicar online (grátis)
-
-**1. API e banco:** siga o [passo a passo do README da API](server/README.md#deploy-grátis-render--neon). São uns 10 minutos, com o Render hospedando a API e o Neon hospedando o banco.
-
-**2. App no GitHub Pages:** o workflow em `.github/workflows/deploy.yml` publica o app sozinho a cada `push` na `main`.
-
-1. No repositório, vá em **Settings → Pages → Source** e escolha **GitHub Actions**.
-2. Em **Settings → Secrets and variables → Actions → Variables**, crie `VITE_API_URL` com o endereço da sua API (ex.: `https://crimsonfinance-api.onrender.com`).
-3. Vá em **Actions → Deploy no GitHub Pages → Run workflow**. O app fica em `https://SEU-USUARIO.github.io/crimsonfinance/`.
-
-Sem conta, cada visitante tem os **próprios** dados, salvos no navegador dele.
-
-## ⚠️ Limitações conhecidas
-
-- Os dados ficam **só no navegador onde foram criados**. Limpar os dados do site ou trocar de navegador/computador apaga tudo, então exporte backups com frequência.
-- Numa compra parcelada só dá para editar a descrição e a categoria. Para mudar valor, data ou número de parcelas, exclua e lance de novo.
-- A sincronização é manual e por "foto completa" (enviar/baixar), não em tempo real. Em caso de conflito, o usuário escolhe qual versão fica; não há mescla automática de alterações.
-- No plano gratuito, a API leva cerca de 1 minuto para responder depois de 15 minutos sem uso.
 
 ## 📄 Licença
 
